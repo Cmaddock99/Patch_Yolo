@@ -1,11 +1,11 @@
 {
   "model": "yolo11n",
-  "epochs": 500,
+  "epochs": 1000,
   "training_images": 33,
   "patch_size": 100,
-  "final_det_loss": null,
+  "final_det_loss": 0.26911,
   "clean_person_detections": 33,
-  "patched_person_detections": 22,
-  "detection_suppression_pct": 33.3,
+  "patched_person_detections": 7,
+  "detection_suppression_pct": 78.8,
   "device": "cuda"
 }
