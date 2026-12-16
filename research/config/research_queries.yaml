@@ -51,6 +51,19 @@ queries:
   # RT-DETR specifically (closest published architecture to YOLO26 backbone)
   - "RT-DETR adversarial robustness real-time detection transformer"
 
+  # ---------------------------------------------------------------
+  # 2026 refresh (added 2026-11-17): YOLO26 searched by name, plus
+  # newer angles that showed up since the April run
+  # ---------------------------------------------------------------
+  - "adversarial patch YOLO26"
+  - "YOLO26 adversarial robustness"
+  - "white-box adversarial attack YOLO26 one-to-one head"
+  - "adversarial attack NMS-free real-time object detector"
+  - "adversarial patch YOLOv12"
+  - "black-box adversarial patch object detector query budget"
+  - "transferable physical adversarial patch pedestrian detector"
+  - "adversarial training object detector adversarial patch higher-order"
+
 filters:
   min_year: 2018
 
@@ -60,6 +73,9 @@ limits:
   arxiv_per_query: 15
 
 ranking:
+  # Topic gate (added 2026-11-17): papers mentioning none of these get score x missing_required_multiplier.
+  required_terms: [adversarial, attack, perturbation, evasion, camouflage]
+  missing_required_multiplier: 0.3
   keyword_boosts:
     adversarial patch: 4.0
     object detection: 3.0

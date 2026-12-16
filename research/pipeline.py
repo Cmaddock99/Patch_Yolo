@@ -250,6 +250,13 @@ def get_semantic_scholar_results(
     return response.json().get("data", [])
 
 
+def build_arxiv_search_query(query: str) -> str:
+    """AND the query words together. Quoting the whole query made arXiv treat it as
+    one exact phrase, so most multi-word queries returned zero results."""
+    terms = [t.strip("\"'(),") for t in query.split()]
+    return " AND ".join(f"all:{t}" for t in terms if t)
+
+
 def get_arxiv_results(
     session: requests.Session,
     query: str,
@@ -257,7 +264,7 @@ def get_arxiv_results(
     min_year: Optional[int],
 ) -> tuple[str, list[dict[str, Any]]]:
     params = {
-        "search_query": f'all:"{query}"',
+        "search_query": build_arxiv_search_query(query),
         "start": 0,
         "max_results": limit,
     }
@@ -704,6 +711,13 @@ def compute_rank_score(record: PaperRecord, ranking_cfg: dict[str, Any]) -> tupl
     if record.retracted_or_updated:
         score -= float(ranking_cfg.get("update_penalty", 0.5))
 
+    # Topic gate: a paper that never mentions any required term (e.g. "adversarial") is
+    # down-weighted, so plain architecture papers that happen to hit many boosted keywords
+    # (DETR, Hungarian matching, ...) don't crowd out attack/defense papers.
+    required_terms = [str(term).lower() for term in ranking_cfg.get("required_terms", []) or []]
+    if required_terms and score > 0 and not any(term in text for term in required_terms):
+        score *= float(ranking_cfg.get("missing_required_multiplier", 0.3))
+
     return round(score, 3), sorted(set(hits))
 
 
@@ -877,7 +891,8 @@ def run_ingest(config_path: Path) -> dict[str, int]:
                 paths["raw_arxiv"] / f"{query_slug}.error.txt",
                 f"query={query}\nsource=arxiv\nerror={exc}",
             )
-        time.sleep(0.2)
+        # arXiv asks for ~3 s between API calls; 0.2 s got 10 of 30 queries rate-limited on 2026-11-17.
+        time.sleep(float(config.get("limits", {}).get("query_delay_seconds", 3.0)))
 
     save_jsonl(paths["normalized"] / "papers.jsonl", records)
     deduped = dedupe_papers(records)

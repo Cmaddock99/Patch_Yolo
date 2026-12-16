@@ -1,0 +1,146 @@
+# Defense-focused research loop config (added 2026-11-17).
+# Same filters/limits/penalties as research_queries.yaml; queries and boosts lean toward defenses.
+# Run with: research/run_loop.sh defense research/config/research_queries_defense.yaml research/config/seed_papers_defense.yaml
+queries:
+- adversarial patch defense object detection
+- adversarial patch detection localization object detector
+- adversarial patch removal inpainting object detection
+- segment and complete adversarial patch defense
+- entropy based adversarial patch localization removal
+- adversarial patch zeroing defense detector
+- person detector adversarial patch defense
+- pedestrian detection adversarial patch defense
+- naturalistic adversarial patch detection
+- certified defense adversarial patch object detection
+- provably robust object detection patch hiding attack
+- certifiably robust defense adversarial patches masking
+- adversarial purification object detection
+- diffusion purification adversarial patch
+- input transformation defense adversarial patch detector
+- frequency domain adversarial patch detection
+- local gradient smoothing adversarial patch
+- adversarial training object detector robustness
+- adversarial fine-tuning YOLO robustness
+- adversarially robust object detection YOLO
+- adversarial training adversarial patch object detection
+- robust YOLO adversarial patch defense
+- defense adversarial attack detection transformer
+- robustness RT-DETR adversarial defense
+- adaptive attack evaluation adversarial defense
+- gradient masking obfuscated gradients defense evaluation
+- benchmark adversarial patch defenses object detection
+- physical adversarial patch defense real world evaluation
+- detecting adversarial examples object detection runtime
+- anomaly detection adversarial patch attack
+filters:
+  min_year: 2018
+limits:
+  openalex_per_query: 25
+  semanticscholar_per_query: 25
+  arxiv_per_query: 15
+ranking:
+  # Topic gate (added 2026-11-17): papers mentioning none of these get score x missing_required_multiplier.
+  required_terms: [adversarial, attack, perturbation, evasion, camouflage]
+  missing_required_multiplier: 0.3
+  keyword_boosts:
+    adversarial patch: 4.0
+    object detection: 3.0
+    detector: 2.0
+    yolo: 3.5
+    yolov8: 2.0
+    yolo11: 2.0
+    yolo26: 3.0
+    physical: 2.0
+    real-world: 2.0
+    real world: 2.0
+    transfer: 1.5
+    transferability: 2.0
+    nms: 1.5
+    nms-free: 3.0
+    anchor-free: 2.0
+    end-to-end detector: 3.0
+    defense: 4.0
+    robustness: 2.5
+    person: 2.5
+    pedestrian: 2.5
+    person detector: 2.0
+    surveillance: 2.0
+    wearable: 1.5
+    evasion: 1.5
+    human detection: 2.0
+    hungarian: 3.0
+    hungarian matching: 3.0
+    bipartite matching: 3.0
+    one-to-one assignment: 3.0
+    one2one: 3.0
+    one-to-many: 3.0
+    one2many: 3.0
+    DETR: 3.0
+    detection transformer: 3.0
+    RT-DETR: 3.0
+    transformer detector: 3.0
+    object query: 3.0
+    sinkhorn: 3.0
+    differentiable matching: 3.0
+    auxiliary head: 3.0
+    dual head: 3.0
+    YOLOv9: 2.5
+    YOLOv10: 2.5
+    end-to-end object detection: 3.0
+    DAB-DETR: 3.0
+    DINO: 2.5
+    deformable DETR: 3.0
+    assignment: 2.5
+    matching loss: 3.0
+    set prediction: 3.0
+    loss design: 2.0
+    defend: 3.5
+    defending: 3.5
+    certified: 4.0
+    certifiably: 4.0
+    provably: 4.0
+    provable: 3.5
+    purification: 3.5
+    inpainting: 3.0
+    localization: 2.5
+    removal: 2.5
+    patch detection: 4.0
+    detecting adversarial: 3.5
+    masking: 2.5
+    adversarial training: 4.0
+    adversarial fine-tuning: 4.0
+    fine-tuning: 2.0
+    adaptive attack: 3.5
+    gradient masking: 3.5
+    obfuscated gradients: 3.5
+    frequency: 2.0
+    anomaly: 2.0
+    mitigation: 3.0
+    countermeasure: 3.0
+  soft_penalties:
+    image classification: -1.0
+    mnist: -2.0
+    cifar: -2.0
+    traffic sign: -3.0
+    vehicle detection: -3.0
+    autonomous driving: -3.0
+    self-driving: -3.0
+    remote sensing: -3.0
+    uav: -3.0
+    aerial: -2.5
+    satellite: -3.0
+    semantic segmentation: -2.0
+    road detection: -2.0
+    license plate: -2.0
+  recency_start_year: 2018
+  recency_per_year: 0.15
+  citation_log_multiplier: 1.5
+  citation_max_bonus: 4.0
+  pdf_bonus: 0.5
+  open_access_bonus: 0.5
+  update_penalty: 0.5
+output:
+  ranked_top_n: 40
+citation_expansion:
+  referenced_per_seed: 20
+  cited_by_per_seed: 20

@@ -1,0 +1,46 @@
+# Seeds for the clean-accuracy hardening loop (added 2026-12-14).
+# Every arXiv ID was checked against the arXiv API on 2026-12-14; KDAT has no arXiv version (DOI checked on Crossref).
+seeds:
+  huang2026_inscat:
+    label: Huang et al. (2026) InsCAT
+    title: 'Detectors Learn the Wrong Thing: Shortcut-Resistant Adversarial Training
+      Against Physically Realizable Attacks'
+    arxiv_id: '2607.21243'
+  li2025_pbcat:
+    label: Li et al. (2025) PBCAT
+    title: 'PBCAT: Patch-based composite adversarial training against physically realizable
+      attacks on object detection'
+    arxiv_id: '2506.23581'
+  metzen2021_mat:
+    label: Metzen et al. (2021) MAT
+    title: Meta Adversarial Training against Universal Patches
+    arxiv_id: '2101.11453'
+  levi2025_kdat:
+    label: Levi et al. (2025) KDAT
+    title: 'KDAT: Inherent Adversarial Robustness via Knowledge Distillation with
+      Adversarial Tuning for Object Detection Models'
+    doi: 10.1609/aaai.v39i5.32485
+  xie2020_advprop:
+    label: Xie et al. (2020) AdvProp
+    title: Adversarial Examples Improve Image Recognition
+    arxiv_id: '1911.09665'
+  chen2021_det_advprop:
+    label: Chen et al. (2021) Det-AdvProp
+    title: Robust and Accurate Object Detection via Adversarial Learning
+    arxiv_id: '2103.13886'
+  zhang2019_robust_det:
+    label: Zhang & Wang (2019) Robust Object Detection
+    title: Towards Adversarially Robust Object Detection
+    arxiv_id: '1907.10310'
+  zhang2019_trades:
+    label: Zhang et al. (2019) TRADES
+    title: Theoretically Principled Trade-off between Robustness and Accuracy
+    arxiv_id: '1901.08573'
+  wortsman2022_wiseft:
+    label: Wortsman et al. (2022) WiSE-FT
+    title: Robust fine-tuning of zero-shot models
+    arxiv_id: '2109.01903'
+  kumar2022_lpft:
+    label: Kumar et al. (2022) LP-FT
+    title: Fine-Tuning can Distort Pretrained Features and Underperform Out-of-Distribution
+    arxiv_id: '2202.10054'

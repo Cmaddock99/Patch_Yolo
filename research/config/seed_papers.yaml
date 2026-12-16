@@ -28,6 +28,25 @@ seeds:
     title: "T-SEA: Transfer-based Self-Ensemble Attack on Object Detection"
     arxiv_id: "2211.09773"
 
+  # --- Verified notes promoted to seeds (added 2026-11-17) ---
+  # All four are already in docs/research/verified_sources.md.
+
+  tan2024_doepatch:
+    label: "Tan et al. (2024) DOEPatch"
+    title: "DOEPatch: Dynamically Optimized Ensemble Model for Adversarial Patches Generation"
+    arxiv_id: "2312.16907"
+  cheng2024_depatch:
+    label: "Cheng et al. (2024) DePatch"
+    title: "DePatch: Towards Robust Adversarial Patch for Evading Person Detectors in the Real World"
+    arxiv_id: "2408.06625"
+  alam2023_attention_deficit:
+    label: "Alam et al. (2023) Attention Deficit is Ordered"
+    title: "Attention Deficit is Ordered! Fooling Deformable Vision Transformers with Collaborative Adversarial Patches"
+    arxiv_id: "2311.12914"
+  lovisotto2022_attention_patch:
+    label: "Lovisotto et al. (2022) Give Me Your Attention"
+    title: "Give Me Your Attention: Dot-Product Attention Considered Harmful for Adversarial Patch Robustness"
+
   # --- YOLO26 / end-to-end detector seeds (new for this cycle) ---
 
   wang2026_chosen_object_attack:

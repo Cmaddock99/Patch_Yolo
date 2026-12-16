@@ -245,3 +245,25 @@ class PipelineLogicTests(unittest.TestCase):
         self.assertGreater(detector_score, classifier_score)
         self.assertIn("yolo", [hit.lower() for hit in detector_hits])
         self.assertNotIn("yolo", [hit.lower() for hit in classifier_hits])
+
+
+
+def test_required_terms_gate_downweights_off_topic_papers():
+    from research.pipeline import PaperRecord, compute_rank_score
+    import dataclasses
+
+    fields = {f.name: None for f in dataclasses.fields(PaperRecord)}
+    base = dict(fields, title="", abstract="", authors=[], sources_seen=[], queries_matched=[],
+                keywords_hit=[], notes=[], source_ids={}, rank_score=0.0, year=2025,
+                citation_count=0, open_access=False, retracted_or_updated=False, pdf_url=None)
+    on_topic = PaperRecord(**dict(base, title="Adversarial attack on DETR via Hungarian matching"))
+    off_topic = PaperRecord(**dict(base, title="RT-DETR with Hungarian matching for weed detection"))
+    cfg = {"keyword_boosts": {"detr": 4.0, "hungarian matching": 5.0}, "recency_per_year": 0.0,
+           "required_terms": ["adversarial", "attack"], "missing_required_multiplier": 0.3}
+    on_score, _ = compute_rank_score(on_topic, cfg)
+    off_score, _ = compute_rank_score(off_topic, cfg)
+    assert on_score == 9.0
+    assert off_score == round(9.0 * 0.3, 3)
+    # No gate configured -> unchanged behaviour
+    cfg.pop("required_terms")
+    assert compute_rank_score(off_topic, cfg)[0] == 9.0

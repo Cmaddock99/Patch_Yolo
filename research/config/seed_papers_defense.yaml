@@ -1,0 +1,63 @@
+# Defense-focused seed papers for citation expansion (added 2026-11-17).
+# Every arXiv ID below was checked against the arXiv API on 2026-11-17.
+# Used by: research/run_loop.sh defense research/config/research_queries_defense.yaml research/config/seed_papers_defense.yaml
+seeds:
+  # --- Certified / provable defenses (Xiang & Mittal line) ---
+  xiang2021_detectorguard:
+    label: "Xiang & Mittal (2021) DetectorGuard"
+    title: "DetectorGuard: Provably Securing Object Detectors against Localized Patch Hiding Attacks"
+    arxiv_id: "2102.02956"
+  xiang2023_objectseeker:
+    label: "Xiang et al. (2023) ObjectSeeker"
+    title: "ObjectSeeker: Certifiably Robust Object Detection against Patch Hiding Attacks via Patch-agnostic Masking"
+    arxiv_id: "2202.01811"
+  xiang2022_patchcleanser:
+    label: "Xiang et al. (2022) PatchCleanser"
+    title: "PatchCleanser: Certifiably Robust Defense against Adversarial Patches for Any Image Classifier"
+    arxiv_id: "2108.09135"
+  xiang2021_patchguard:
+    label: "Xiang et al. (2021) PatchGuard"
+    title: "PatchGuard: A Provably Robust Defense against Adversarial Patches via Small Receptive Fields and Masking"
+    arxiv_id: "2005.10884"
+
+  # --- Detect / localize / remove the patch (closest to our blind/oracle_patch_recover defenses) ---
+  liu2022_sac:
+    label: "Liu et al. (2022) Segment and Complete (SAC)"
+    title: "Segment and Complete: Defending Object Detectors against Adversarial Patch Attacks with Robust Patch Detection"
+    arxiv_id: "2112.04532"
+  tarchoun2023_jedi:
+    label: "Tarchoun et al. (2023) Jedi"
+    title: "Jedi: Entropy-based Localization and Removal of Adversarial Patches"
+    arxiv_id: "2304.10029"
+  xu2023_patchzero:
+    label: "Xu et al. (2023) PatchZero"
+    title: "PatchZero: Defending against Adversarial Patch Attacks by Detecting and Zeroing the Patch"
+    arxiv_id: "2207.01795"
+  ji2021_adyolo:
+    label: "Ji et al. (2021) Ad-YOLO"
+    title: "Adversarial YOLO: Defense Human Detection Patch Attacks via Detecting Adversarial Patches"
+    arxiv_id: "2103.08860"
+  naseer2019_lgs:
+    label: "Naseer et al. (2019) Local Gradients Smoothing"
+    title: "Local Gradients Smoothing: Defense against localized adversarial attacks"
+    arxiv_id: "1807.01216"
+
+  # --- Purification and model hardening ---
+  nie2022_diffpure:
+    label: "Nie et al. (2022) DiffPure"
+    title: "Diffusion Models for Adversarial Purification"
+    arxiv_id: "2205.07460"
+  zhang2019_robust_object_detection:
+    label: "Zhang & Wang (2019) Towards Adversarially Robust Object Detection"
+    title: "Towards Adversarially Robust Object Detection"
+    arxiv_id: "1907.10310"
+
+  # --- How to evaluate a defense honestly ---
+  tramer2020_adaptive_attacks:
+    label: "Tramer et al. (2020) On Adaptive Attacks"
+    title: "On Adaptive Attacks to Adversarial Example Defenses"
+    arxiv_id: "2002.08347"
+  athalye2018_obfuscated_gradients:
+    label: "Athalye et al. (2018) Obfuscated Gradients"
+    title: "Obfuscated Gradients Give a False Sense of Security: Circumventing Defenses to Adversarial Examples"
+    arxiv_id: "1802.00420"

@@ -13,6 +13,27 @@ An adversarial patch is a small image region, optimized via gradient descent,
 that causes a detector to stop recognizing objects when the patch is present in
 the scene, either overlaid digitally or printed and placed physically.
 
+## Update: November–December 2026 (follow-up to the capstone)
+
+The capstone work below (January–May 2026) is unchanged and still reproducible with `experiments/ultralytics_patch.py`. Since then this repo has also grown a second line of work, aimed at **YOLO26n**: a universal "hiding" patch, patch defenses, hardening the detector itself, and adaptive re-attacks against each defense. The defense and scoring code lives in [YOLO-Bad-Triangle](https://github.com/Cmaddock99/YOLO-Bad-Triangle); the patch trainer, the Colab notebooks, and the pre-registered study rules live here.
+
+**Correction to the capstone's YOLO26n result.** The 16.3% YOLO26n suppression in the tables below was a measurement problem, not evidence that YOLO26n resists patches. A fairer test (a same-size grey-square control, scored on held-out photos) showed YOLO26n can be attacked about as easily as YOLOv8n: per-patch damage beyond a grey square correlates 0.93 (INRIA) and 0.97 (COCO) between the two models. Read the YOLO26n rows and the "Why YOLO26n is hard" note below with that in mind.
+
+All numbers are person AP50 on held-out test photos (INRIA, 288 photos; COCO person subset, 282 photos), digital patches only.
+
+| Step | Result |
+|---|---|
+| Universal hiding patch for YOLO26n (`experiments/universal_patch.py`, 20,000 steps on a Colab T4, started from a published patch) | INRIA 0.962 → 0.562 (same-size grey square: 0.924). COCO 0.742 → 0.489 (grey square: 0.574). No fake people in 218 patch-only checks. |
+| Transfer of the patch (INRIA) | YOLOv8n 0.777 (grey 0.894), YOLO11n 0.733 (grey 0.931); a 10,000-step version on YOLO26s 0.733 (grey 0.926) and YOLO26m 0.809 (grey 0.908). |
+| Classic input defenses (JPEG, bit-depth reduction, median filter, U-Net denoiser) | Win back 0–2 AP50 points. |
+| Learned patch finder (fine-tuned SAC-APDE U-Net) that erases and fills in the marked pixels | Against the *fixed* patch: INRIA 0.562 → 0.951 (97% of the damage undone), COCO 0.489 → 0.663 (69%). |
+| Adaptive attack made through that defense | The defense's gain fell from +39.0 to +2.2 points (INRIA) and from +17.4 to +1.5 (COCO). A self-adversarially retrained finder held up better against a second attack but, against a longer third one, kept only 26% (INRIA) / 27% (COCO) of its protection: weakened on INRIA, broken on COCO by the rule fixed in advance. **Never quote the 97% without this line next to it.** |
+| Hardening YOLO26n itself: adversarial fine-tuning against a pool of 64 patches that kept attacking it, then a weight blend with the stock model (60% stock, 40% hardened, no extra training) | No clean-accuracy cost on the test photos (0.0 INRIA, −0.1 COCO). Four fresh patches were then trained against the blended model itself (one with a gradient-free search); against the strongest it kept 80% (INRIA) / 94% (COCO) of its protection: 16.5 / 17.1 points of damage, where the same patch does 52.0 / 26.9 to stock YOLO26n. On COCO the blend only blocks about a third of the damage, so that 94% is a share of a small cut. |
+
+This means "held against these attacks", not "robust": one threat model (one universal patch per image, on each person's torso at 0.25 × the person's height), one detector family, digital patches only, no physical tests.
+
+**How the studies were run.** Each main study wrote its pass/fail rule down and committed it to git before the first training step ([`docs/research/*_rule_*.md`](docs/research/)); choices were made on separate practice photos; the test photos were scored at most once per study. The rule documents were drafted with an AI assistant (Hermes, running Claude) and fixed on the author's approval. They cite report PDFs that are not in this repo. Colab notebooks (`experiments/*_colab.ipynb`) are produced by the `experiments/make_*_notebook.py` generators and read their inputs from Google Drive; the INRIA and COCO photo subsets are not included (see the dataset notes in the rule documents). Patches train under this repo (ultralytics 8.4.41) and are scored in YOLO-Bad-Triangle (ultralytics 8.4.23).
+
 ---
 
 ## Reproducing this work
@@ -237,13 +258,16 @@ data/
 docs/
   operations/            # patch pipeline runbooks
   notes/                 # paper-by-paper literature notes
-  research/              # curated syntheses, evidence tables, and roadmap
+  research/              # curated syntheses, evidence tables, roadmap, and the pre-registered study rules
   papers/                # local PDF corpus for literature review
 
 experiments/
-  ultralytics_patch.py   # Core training script (all models)
-  colab_run.ipynb        # Colab notebook (run this for training)
+  ultralytics_patch.py   # Core training script (capstone; kept as is so results reproduce)
+  colab_run.ipynb        # Colab notebook (capstone training)
   live_demo.py           # Webcam demo (digital + physical modes)
+  universal_patch.py     # Current trainer: one universal patch for YOLO26n (Nov-Dec 2026)
+  make_*_notebook.py     # Generators for the study notebooks (*_colab.ipynb)
+  defense_in_loop.py     # Defense-in-the-loop helpers for adaptive attacks
 
 outputs/
   yolov8n_patch_v2/      # 90% suppression patch + results
