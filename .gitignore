@@ -27,3 +27,4 @@ tmp/
 *.engine
 *.pptx
 outputs/universal/
+.venv
