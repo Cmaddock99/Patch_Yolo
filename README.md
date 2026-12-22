@@ -1,25 +1,28 @@
-# Adversarial Patch Attacks on Ultralytics YOLO
+# Patch_Yolo: the record of the patch studies
 
-This repository contains an adversarial patch pipeline plus a separate research
-loop for literature discovery, note generation, and evidence curation around
-YOLO-targeted patch attacks and defenses.
-
-The patch side includes the Colab training workflow, local demo and evaluation
-scripts, the captured image corpus used by the experiments, and the checked-in
-result artifacts behind the summary tables below. The research side is isolated
-under `research/` and the literature-oriented sections of `docs/`.
+> **New here? Start with [YOLO-Bad-Triangle](https://github.com/Cmaddock99/YOLO-Bad-Triangle).** It has the main results in one place, and new code lands there. This repo is the record behind them: the capstone, the patch trainer, each study's rule and Colab notebook, and the literature notes.
 
 An adversarial patch is a small image region, optimized via gradient descent,
 that causes a detector to stop recognizing objects when the patch is present in
 the scene, either overlaid digitally or printed and placed physically.
 
+| To see | Go to |
+|---|---|
+| Results of the YOLO26n studies (Nov–Dec 2026) | [the follow-up section](#update-novemberdecember-2026-follow-up-to-the-capstone), below |
+| The rules, each committed before its study's first training step (in the private working repo, so the dates here are later) | [`docs/research/*_rule_*.md`](docs/research/) |
+| The current patch trainer | [`experiments/universal_patch.py`](experiments/universal_patch.py) (new work uses its port in YOLO-Bad-Triangle, `scripts/training/train_universal_patch.py`) |
+| Paper notes and the evidence table | [`docs/notes/`](docs/notes/), [`docs/research/defense_evidence_matrix.md`](docs/research/defense_evidence_matrix.md) |
+| The capstone (January–May 2026) | [Results](#results) and everything after it |
+
+`create_adv_patch.py` and `experiments/ultralytics_patch.py` are the spring 2026 trainers, kept so the capstone tables can be rebuilt.
+
 ## Update: November–December 2026 (follow-up to the capstone)
 
-The capstone work below (January–May 2026) is unchanged and still reproducible with `experiments/ultralytics_patch.py`. Since then this repo has also grown a second line of work, aimed at **YOLO26n**: a universal "hiding" patch, patch defenses, hardening the detector itself, and adaptive re-attacks against each defense. The defense and scoring code lives in [YOLO-Bad-Triangle](https://github.com/Cmaddock99/YOLO-Bad-Triangle); the patch trainer, the Colab notebooks, and the pre-registered study rules live here.
+The capstone work below (January–May 2026) is unchanged and still reproducible with `experiments/ultralytics_patch.py`. Since then this repo has also grown a second line of work, aimed at **YOLO26n**: a universal "hiding" patch, patch defenses, hardening the detector itself, and adaptive re-attacks against each defense. The defense and scoring code lives in [YOLO-Bad-Triangle](https://github.com/Cmaddock99/YOLO-Bad-Triangle); the patch trainer, the Colab notebooks, and the study rules live here.
 
 **Correction to the capstone's YOLO26n result.** The 16.3% YOLO26n suppression in the tables below was a measurement problem, not evidence that YOLO26n resists patches. A fairer test (a same-size grey-square control, scored on held-out photos) showed YOLO26n can be attacked about as easily as YOLOv8n: per-patch damage beyond a grey square correlates 0.93 (INRIA) and 0.97 (COCO) between the two models. Read the YOLO26n rows and the "Why YOLO26n is hard" note below with that in mind.
 
-All numbers are person AP50 on held-out test photos (INRIA, 288 photos; COCO person subset, 282 photos), digital patches only.
+All numbers are person AP50 on held-out test photos (INRIA, 288 photos; COCO person subset, 282 photos) unless a row says otherwise, digital patches only. **Protection left** is the share of the original patch's damage to stock YOLO26n that is still blocked against the strongest patch tried (100% = the patch does nothing, 0% = no better than undefended).
 
 | Step | Result |
 |---|---|
@@ -28,10 +31,11 @@ All numbers are person AP50 on held-out test photos (INRIA, 288 photos; COCO per
 | Classic input defenses (JPEG, bit-depth reduction, median filter, U-Net denoiser) | Win back 0–2 AP50 points. |
 | Learned patch finder (fine-tuned SAC-APDE U-Net) that erases and fills in the marked pixels | Against the *fixed* patch: INRIA 0.562 → 0.951 (97% of the damage undone), COCO 0.489 → 0.663 (69%). |
 | Adaptive attack made through that defense | The defense's gain fell from +39.0 to +2.2 points (INRIA) and from +17.4 to +1.5 (COCO). A self-adversarially retrained finder held up better against a second attack but, against a longer third one, kept only 26% (INRIA) / 27% (COCO) of its protection: weakened on INRIA, broken on COCO by the rule fixed in advance. **Never quote the 97% without this line next to it.** |
-| Hardening YOLO26n itself: adversarial fine-tuning against a pool of 64 patches that kept attacking it, then a weight blend with the stock model (60% stock, 40% hardened, no extra training) | No clean-accuracy cost on the test photos (0.0 INRIA, −0.1 COCO). Four fresh patches were then trained against the blended model itself (one with a gradient-free search); against the strongest it kept 80% (INRIA) / 94% (COCO) of its protection: 16.5 / 17.1 points of damage, where the same patch does 52.0 / 26.9 to stock YOLO26n. On COCO the blend only blocks about a third of the damage, so that 94% is a share of a small cut. |
-| Same hardening plus a distillation term (stock YOLO26n as a frozen teacher, so the hardened model's features drift less), blended 20% stock / 80% hardened ([`kd_v1`](docs/research/kd_v1_rule_2026-12-16.md)) | On the practice photos (not the test sets) it beat the first blend: it takes 49.1 / 14.4 points (INRIA / COCO) off the original patch's damage, where the first blend takes 30.5 / 9.8, at a clean cost of 0.6 / 0.9 points. Fresh patches are being trained against it now, under a rule committed before training ([`kd_attack_v1`](docs/research/kd_attack_v1_rule_2026-12-17.md)); no test-photo numbers yet. |
+| Hardening YOLO26n itself: adversarial fine-tuning against a pool of 64 patches that kept attacking it, then a weight blend with the stock model (60% stock, 40% hardened, no extra training) | No clean-accuracy cost on the test photos (0.0 INRIA, −0.1 COCO). Four fresh patches were then trained against the blended model itself (one with a gradient-free search); the strongest does 16.5 / 17.1 points of damage (INRIA / COCO), where it does 52.0 / 26.9 to stock YOLO26n. **Protection left: 59% (95% range 53 to 65) on INRIA, 32% (27 to 38) on COCO.** An earlier version of this page led with "kept 80% / 94% of its protection"; that compares the blend with itself, not with an undefended model, and reads better than the defense is. |
+| Final exam of that blend, `b40` ([rule](docs/research/b40_final_v1_rule_2026-12-19.md)): 400 locked Open Images photos, scored once | Clean cost none (+0.5 points, −0.2 to +1.2). The original patch's damage falls from 28.2 to 14.5 points; the patch made against `b40` does 15.7. **Protection left: 44% (39 to 49)**, so it blocks less than half. The same recipe with two other seeds gave the same result on the practice photos. |
+| Same hardening plus a distillation term (stock YOLO26n as a frozen teacher, so the hardened model's features drift less), blended 20% stock / 80% hardened ([`kd_v1`](docs/research/kd_v1_rule_2026-12-16.md)) | On the practice photos (not the test sets) it beat the first blend: it takes 49.1 / 14.4 points (INRIA / COCO) off the original patch's damage, where the first blend takes 30.5 / 9.8, at a clean cost of 0.6 / 0.9 points. Fresh patches were then trained against it ([`kd_attack_v1`](docs/research/kd_attack_v1_rule_2026-12-17.md)). On the test photos the strongest does 5.8 / 13.9 points: **protection left 85% (80 to 91) on INRIA, 45% (37 to 52) on COCO.** It costs 1.8 points on normal COCO test photos, which misses the 1-point limit. |
 
-This means "held against these attacks", not "robust": one threat model (one universal patch per image, on each person's torso at 0.25 × the person's height), one detector family, digital patches only, no physical tests.
+This means "held against these attacks", not "robust": one threat model (one universal patch per image, on each person's torso at 0.25 × the person's height), one detector family, digital patches only, no physical tests. The attacks had few restarts and a weak gradient-free check. With bigger patches (0.35 × height) `b40` blocks only 17% / 33% of the damage on the practice photos (INRIA / COCO).
 
 **How the studies were run.** Each main study wrote its pass/fail rule down and committed it to git before the first training step ([`docs/research/*_rule_*.md`](docs/research/)); choices were made on separate practice photos; the test photos were scored at most once per study. The rule documents were drafted with an AI assistant (Hermes, running Claude) and fixed on the author's approval. They cite report PDFs that are not in this repo. Colab notebooks (`experiments/*_colab.ipynb`) are produced by the `experiments/make_*_notebook.py` generators and read their inputs from Google Drive; the INRIA and COCO photo subsets are not included (see the dataset notes in the rule documents). Patches train under this repo (ultralytics 8.4.41) and are scored in YOLO-Bad-Triangle (ultralytics 8.4.23).
 
