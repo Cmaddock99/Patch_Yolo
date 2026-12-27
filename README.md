@@ -362,3 +362,19 @@ Or run one track at a time:
 ./.venv/bin/pytest -q tests/patch_tests
 ./.venv/bin/pytest -q tests/research_tests
 ```
+
+## License
+
+[AGPL-3.0](LICENSE), the same license as [YOLO-Bad-Triangle](https://github.com/Cmaddock99/YOLO-Bad-Triangle) and the Ultralytics library both are built on. It covers the code, the notebooks, the notes and the patches trained here. You may use, change and share them, for commercial work too. If you pass them on, changed or not, or let people use a changed version over a network, you have to offer them the source under the same license.
+
+It does not cover:
+
+- [`docs/papers/`](docs/papers/): papers by other people. They belong to their authors and publishers, and so does everything quoted from them in the notes.
+- The photos in [`data/custom_images/`](data/custom_images/) and their copies in `outputs/`, with or without a patch on them. They show a person and are here only so that the results can be checked. No license is given for them.
+- `third_party/NaturalisticAdversarialPatches`: a link to someone else's repository. Nothing from it is copied here.
+
+One part has its own terms: the YOLOv5 wrapper class in [`create_adv_patch.py`](create_adv_patch.py) is adapted from an example of the Adversarial Robustness Toolbox, under the MIT License. The notice is in the file.
+
+Photos, models and other packages that the scripts download keep their own licenses.
+
+Copyright © 2026 Cmaddock99.
