@@ -10,7 +10,7 @@ This is the living synthesis document for the capstone. Every paper processed ge
 
 - For full method details, loss terms, and numbers: see the individual note files.
 - For source verification: see `verified_sources.md`.
-- For original PDFs: see `docs/papers/`.
+- For the original papers: links in `docs/papers/README.md`.
 - Working-packet sync for this pass: 25 promoted notes (`24 page_cited`, `1 pdf_verified`) and 3 blockers explicitly bounded (`3 blocked_access`).
 
 ## Working-Packet Sync

@@ -369,7 +369,7 @@ Or run one track at a time:
 
 It does not cover:
 
-- [`docs/papers/`](docs/papers/): papers by other people. They belong to their authors and publishers, and so does everything quoted from them in the notes.
+- Papers by other people: [`docs/papers/`](docs/papers/) lists them with links (the PDFs were taken out on 2026-12-26). They belong to their authors and publishers, and so does everything quoted from them in the notes.
 - The photos in [`data/custom_images/`](data/custom_images/) and their copies in `outputs/`, with or without a patch on them. They show a person and are here only so that the results can be checked. No license is given for them.
 - `third_party/NaturalisticAdversarialPatches`: a link to someone else's repository. Nothing from it is copied here.
 
